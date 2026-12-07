@@ -1,0 +1,24 @@
+{
+  "name": "sillychat",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A goofy peer-to-peer Christmas-skeleton chat for GitHub Pages.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "test": "node --test test/*.test.js",
+    "two-clients": "node scripts/two-clients.mjs"
+  },
+  "dependencies": {
+    "trystero": "0.27.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.49.1",
+    "vite": "6.4.6"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
