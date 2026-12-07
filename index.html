@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07140e">
+  <meta name="description" content="sillychat is a goofy peer-to-peer chat. Messages only reach people who are in the room right now.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' ws: wss: stun: stuns: turn: turns:; worker-src 'self' blob:; font-src 'self'; media-src 'self' blob:; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <title>sillychat</title>
+  <link rel="icon" type="image/png" href="%BASE_URL%favicon.png">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true">
+    <symbol id="holly" viewBox="0 0 80 80">
+      <path fill="#146b32" d="M16 50c10-20 22-24 30-14-10 2-18 10-16 20-8 1-14-1-14-6z"/>
+      <path fill="#1f8f45" d="M38 52c2-18 18-28 30-16-8 6-12 16-8 24-10-2-18-2-22-8z"/>
+      <path fill="#0e5a28" d="M28 60c12-10 24-6 32 4-14 2-22 8-30 14-6-6-6-12-2-18z"/>
+      <circle fill="#e11d2e" cx="34" cy="42" r="6"/>
+      <circle fill="#ffd0d4" cx="32" cy="40" r="2"/>
+      <circle fill="#c1121f" cx="48" cy="50" r="5"/>
+      <circle fill="#e11d2e" cx="24" cy="50" r="4.5"/>
+    </symbol>
+  </svg>
+  <div class="shell" id="shell">
+    <svg class="holly holly-tl" aria-hidden="true"><use href="#holly"/></svg>
+    <svg class="holly holly-tr" aria-hidden="true"><use href="#holly"/></svg>
+    <svg class="holly holly-bl" aria-hidden="true"><use href="#holly"/></svg>
+    <svg class="holly holly-br" aria-hidden="true"><use href="#holly"/></svg>
+
+    <header class="top">
+      <img class="mascot" src="%BASE_URL%mascot.webp" width="112" height="112" alt="Skeleton in a Santa hat and sunglasses, candy cane in its teeth, wrapped in Christmas lights">
+      <div class="brand">
+        <h1>
+          <img class="logo" src="%BASE_URL%logo.webp" width="336" height="112" alt="sillychat">
+        </h1>
+        <p class="tag">A goofy peer-to-peer crypt. Messages only reach skeletons who are in the room right now. This browser keeps a private copy.</p>
+        <div class="nick-row">
+          <label for="nick">nickname</label>
+          <input id="nick" maxlength="24" autocomplete="off" spellcheck="false" placeholder="nickname">
+          <button type="button" class="btn ghost" id="reroll-nick">new nickname</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="room-row">
+      <form id="room-form">
+        <label for="room-input">room</label>
+        <input id="room-input" maxlength="32" autocomplete="off" spellcheck="false" placeholder="lobby">
+        <button type="submit" class="btn" id="enter-room">enter</button>
+      </form>
+      <div class="share-row">
+        <label class="sr" for="share">room link</label>
+        <input id="share" readonly aria-label="room link">
+        <button type="button" class="btn ghost" id="copy">pass the skull</button>
+      </div>
+      <button type="button" class="btn ghost roster-toggle" id="roster-toggle" aria-expanded="false" aria-controls="roster">skeletons</button>
+    </div>
+    <p id="status" role="status" data-peers="0">stepping into the crypt…</p>
+
+    <div class="stage">
+      <section class="log-wrap">
+        <div class="log-tools">
+          <button type="button" class="texty" id="bury">bury this browser's bones</button>
+        </div>
+        <div id="log" class="log" aria-live="polite"></div>
+      </section>
+      <aside id="roster" class="roster">
+        <div class="roster-head">
+          <h2>in the crypt</h2>
+          <button type="button" class="texty" id="roster-close">close</button>
+        </div>
+        <ul id="users"></ul>
+      </aside>
+    </div>
+
+    <p id="typing" class="typing" aria-live="polite"></p>
+    <form id="composer" class="composer">
+      <div class="emoji-row" role="group" aria-label="emoji">
+        <button type="button" class="emo" data-emoji="💀" aria-label="skull">💀</button>
+        <button type="button" class="emo" data-emoji="🦴" aria-label="bone">🦴</button>
+        <button type="button" class="emo" data-emoji="🍬" aria-label="candy">🍬</button>
+        <button type="button" class="emo" data-emoji="🔔" aria-label="bell">🔔</button>
+        <button type="button" class="emo" data-emoji="❄️" aria-label="snow">❄️</button>
+        <button type="button" class="emo" data-emoji="🎄" aria-label="tree">🎄</button>
+      </div>
+      <div class="compose-row">
+        <label class="sr" for="message">message</label>
+        <input id="message" maxlength="500" autocomplete="off" enterkeyhint="send" placeholder="say something silly…  try /help" disabled>
+        <button type="button" class="btn" id="rattle" disabled>rattle bones</button>
+        <button type="submit" class="btn" id="send" disabled>send</button>
+      </div>
+    </form>
+    <p class="fine">Browsers talk directly over WebRTC. Public Nostr relays only introduce you and cannot read the chat. There is no server history and no TURN server, so a strict firewall can keep two skeletons apart.</p>
+  </div>
+  <div id="fx" aria-hidden="true"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
